@@ -1,0 +1,11 @@
+2026-11-11T09:23:43+00:00 kali sshd[4892]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=kali
+2026-11-11T09:23:46+00:00 kali sshd[4892]: Failed password for kali from 127.0.0.1 port 60336 ssh2
+2026-11-11T09:23:52+00:00 kali sshd[4892]: Failed password for kali from 127.0.0.1 port 60336 ssh2
+2026-11-11T09:23:57+00:00 kali sshd[4892]: Failed password for kali from 127.0.0.1 port 60336 ssh2
+2026-11-11T09:23:59+00:00 kali sshd[4892]: Connection closed by authenticating user kali 127.0.0.1 port 60336 [preauth]
+2026-11-11T09:23:59+00:00 kali sshd[4892]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1  user=kali
+2026-11-11T09:26:56+00:00 kali sshd[5061]: Accepted password for kali from 127.0.0.1 port 44880 ssh2
+2026-11-11T09:26:56+00:00 kali sshd[5061]: pam_unix(sshd:session): session opened for user kali(uid=1000) by kali(uid=0)
+2026-11-11T09:29:34+00:00 kali sshd[5127]: Received disconnect from 127.0.0.1 port 44880:11: disconnected by user
+2026-11-11T09:29:34+00:00 kali sshd[5127]: Disconnected from user kali 127.0.0.1 port 44880
+2026-11-11T09:29:34+00:00 kali sshd[5061]: pam_unix(sshd:session): session closed for user kali

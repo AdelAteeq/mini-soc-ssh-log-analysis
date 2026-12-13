@@ -1,53 +1,62 @@
-# Mini SOC Lab: SSH Authentication Analysis
+# Mini SOC Lab — SSH Authentication Analysis
 
-A hands-on investigation of SSH authentication logs on an
-Ubuntu virtual machine.
+**Domain:** Cybersecurity · **Status:** Controlled manual lab
 
-## Objective
-Generate controlled authentication events, analyze the logs,
-build a timeline, and document findings without overstating
-what the evidence proves.
+A hands-on investigation of Linux SSH authentication events, covering evidence collection, timeline reconstruction and incident reporting.
 
-## Tools
-- Ubuntu on Oracle VirtualBox
-- OpenSSH
-- journalctl
-- grep
-- sha256sum
+## Overview
 
-## Lab Design
-The SSH client and server ran on the same VM.
-Connections used 127.0.0.1 (loopback).
-All activity was performed by the lab operator.
+The SSH client and server ran on the same Ubuntu VM using loopback (`127.0.0.1`). All activity was intentional and authorized.
 
-## Results
-- Three failed password attempts within 11 seconds.
-- One successful login 2 minutes 59 seconds after the last failure.
-- Session closure recorded after the successful login.
-- Exported evidence protected with a SHA-256 reference checksum.
+## Technologies
 
-## Files
-- [Investigation report](incident-report.md)
-- [SSH event logs](ssh-events.log)
-- [Evidence checksum](ssh-events.log.sha256)
+Ubuntu · VirtualBox · OpenSSH · journalctl · grep · SHA-256
 
-## Verify Evidence Integrity
-Run from the project directory:
+## Workflow
+
+```text
+Controlled SSH events → Export logs → Correlate events
+                      → Build timeline → Report findings
+```
+
+## Repository Contents
+
+| File | Purpose |
+| --- | --- |
+| [incident-report.md](incident-report.md) | Investigation timeline and assessment |
+| [ssh-events.log](ssh-events.log) | Exported authentication evidence |
+| [ssh-events.log.sha256](ssh-events.log.sha256) | Reference checksum |
+
+## Getting Started
+
+Clone the repository and verify the exported evidence:
 
 ```bash
+git clone https://github.com/AdelAteeq/mini-soc-ssh-log-analysis.git
+cd mini-soc-ssh-log-analysis
 sha256sum -c ssh-events.log.sha256
 ```
 
-Expected result: `ssh-events.log: OK`
+Expected output: `ssh-events.log: OK`.
 
-## Skills Practiced
-- Linux authentication log analysis
-- Event filtering and correlation
-- Timeline reconstruction
-- Evidence integrity verification
-- Technical reporting
+## Results & Validation
 
-## Limitations
-This is a manual log-analysis lab.
-It does not include a SIEM or automated detection.
-The activity was authorized and does not demonstrate a compromise.
+| Observation | Result |
+| --- | --- |
+| Failed password attempts | 3 within 11 seconds |
+| Successful login | 2 minutes 59 seconds after the final failure |
+| Session closure | Recorded after successful login |
+| Evidence integrity | SHA-256 reference verification documented |
+
+See the [investigation report](incident-report.md) for event-level details.
+
+## Limitations & Next Steps
+
+- The activity does not establish a compromise or malicious intent.
+- A checksum detects changes relative to the reference; it does not independently prove authenticity.
+- This lab does not yet include a SIEM, remote attack attribution or automated alerts.
+- Future work: ingest synthetic authentication logs into a SIEM and test detection rules.
+
+## Author
+
+[Adel Bin Ateeq](https://github.com/AdelAteeq)
